@@ -34,6 +34,9 @@ if (entry.includes("\n") || entry.includes("\r")) {
 if (entry !== entry.trim()) {
   throw new Error("entry must not have leading or trailing whitespace");
 }
+if (entry.includes("  ") || entry.includes("\t")) {
+  throw new Error("entry must not contain double spaces or tabs");
+}
 if (chars < 1 || chars > 140) {
   throw new Error(`entry must be 1-140 characters, got ${chars}`);
 }
